@@ -98,7 +98,9 @@ jobs:
           ./gradlew assembleRelease --no-daemon
 
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk ProjectReborn-${{ github.run_number }}.apk
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk ProjectReborn-${{ github.run_number }}.apk
+          cp android/app/build/outputs/apk/release/app-release.apk ProjectReborn.apk
 
       - name: Guardar APK en Actions
         uses: actions/upload-artifact@v4
@@ -110,7 +112,33 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Project Reborn · prueba ${{ github.run_number }}
-          body: Prueba ${{ github.run_number }}. Instálala encima de la anterior; tu partida se conserva.
-          files: ProjectReborn-${{ github.run_number }}.apk
-          prerelease: true
+          name: "⚔️ Project Reborn · Testeo abierto · prueba ${{ github.run_number }}"
+          files: |
+            ProjectReborn-${{ github.run_number }}.apk
+            ProjectReborn.apk
+          prerelease: false
+          make_latest: true
+          body: |
+            ![Project Reborn](https://raw.githubusercontent.com/${{ github.repository }}/main/portada.jpg)
+
+            ## 🔥 Las Puertas se han abierto
+
+            **Project Reborn** es un juego de fantasía oscura donde despiertas como Cazador, invocas Guardianes y conquistas las Puertas del Velo.
+
+            ### 📥 Cómo instalar
+            1. Baja hasta **Assets** y toca **ProjectReborn-${{ github.run_number }}.apk**.
+            2. Ábrelo e instálalo. Si Android lo pide, permite instalar desde tu navegador.
+            3. ¡Listo! Ya puedes jugar.
+
+            ### 🔄 Actualizaciones
+            Cuando salga una versión nueva, **el juego te avisa solo**. Descárgala e instálala encima: **no pierdes tu partida**.
+            Para más seguridad: perfil del Cazador → **Partida** → **Exportar partida** y guarda el código.
+
+            ### ⚔️ Qué vas a encontrar
+            - 56 Guardianes para invocar y evolucionar
+            - 180 jefes únicos en las Puertas
+            - La Torre del Abismo: 300 pisos
+            - La Liga, incursiones, el Bosque y la Forja
+
+            ### 🐞 ¿Encontraste un error?
+            Mándame una captura y cuéntame qué estabas haciendo. ¡Gracias por ser parte del testeo!
