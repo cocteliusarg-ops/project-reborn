@@ -1,0 +1,74 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el proyecto
+        uses: actions/checkout@v4
+
+      - name: Descomprimir el juego
+        run: |
+          for z in *.zip; do unzip -o -q "$z"; done
+          ls www | head
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear proyecto Android
+        run: npx cap add android
+
+      - name: Generar ícono y pantalla de inicio
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#0a0818' --splashBackgroundColor '#060612'
+
+      - name: Bloquear en vertical y pantalla completa
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/<activity/<activity android:screenOrientation="portrait"/' $M
+          grep -q screenOrientation $M
+
+      - name: Copiar el juego al proyecto
+        run: npx cap sync android
+
+      - name: Compilar APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Renombrar APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ProjectReborn-${{ github.run_number }}.apk
+
+      - name: Guardar APK en Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProjectReborn-${{ github.run_number }}
+          path: ProjectReborn-${{ github.run_number }}.apk
+
+      - name: Publicar APK para descargar desde el teléfono
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Project Reborn · prueba ${{ github.run_number }}
+          body: APK de prueba. Descárgalo desde el teléfono e instálalo.
+          files: ProjectReborn-${{ github.run_number }}.apk
+          prerelease: true
