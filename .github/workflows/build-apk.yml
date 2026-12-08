@@ -11,14 +11,32 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      VCODE: ${{ github.run_number }}
+      VNAME: 0.1.${{ github.run_number }}
+      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+      KS_ALIAS: ${{ secrets.KEY_ALIAS }}
     steps:
       - name: Descargar el proyecto
         uses: actions/checkout@v4
+
+      - name: Comprobar la clave de firma
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ] || [ -z "$KS_ALIAS" ]; then
+            echo "::error::Faltan los secretos KEYSTORE_BASE64, KEYSTORE_PASSWORD o KEY_ALIAS en Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          echo "$KS_B64" | base64 -d > reborn.jks
 
       - name: Descomprimir el juego
         run: |
           for z in *.zip; do unzip -o -q "$z"; done
           ls www | head
+
+      - name: Marcar la versión dentro del juego
+        run: echo "{\"code\":${{ github.run_number }},\"repo\":\"${{ github.repository }}\"}" > www/version.json
 
       - name: Instalar Node
         uses: actions/setup-node@v4
@@ -40,23 +58,47 @@ jobs:
       - name: Generar ícono y pantalla de inicio
         run: npx capacitor-assets generate --android --iconBackgroundColor '#0a0818' --splashBackgroundColor '#060612'
 
-      - name: Bloquear en vertical y pantalla completa
+      - name: Vertical, firma fija y número de versión
         run: |
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's/<activity/<activity android:screenOrientation="portrait"/' $M
           grep -q screenOrientation $M
+          cp reborn.jks android/app/reborn.jks
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              defaultConfig {
+                  versionCode System.getenv("VCODE").toInteger()
+                  versionName System.getenv("VNAME")
+              }
+              signingConfigs {
+                  reborn {
+                      storeFile file("reborn.jks")
+                      storePassword System.getenv("KS_PASS")
+                      keyAlias System.getenv("KS_ALIAS")
+                      keyPassword System.getenv("KS_PASS")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.reborn
+                      minifyEnabled false
+                  }
+              }
+          }
+          GRADLE
 
       - name: Copiar el juego al proyecto
         run: npx cap sync android
 
-      - name: Compilar APK
+      - name: Compilar APK firmado
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
 
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk ProjectReborn-${{ github.run_number }}.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk ProjectReborn-${{ github.run_number }}.apk
 
       - name: Guardar APK en Actions
         uses: actions/upload-artifact@v4
@@ -69,6 +111,6 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: Project Reborn · prueba ${{ github.run_number }}
-          body: APK de prueba. Descárgalo desde el teléfono e instálalo.
+          body: Prueba ${{ github.run_number }}. Instálala encima de la anterior; tu partida se conserva.
           files: ProjectReborn-${{ github.run_number }}.apk
           prerelease: true
