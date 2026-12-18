@@ -14,6 +14,9 @@ jobs:
     env:
       VCODE: ${{ github.run_number }}
       VNAME: 0.1.${{ github.run_number }}
+      # NAT: súbelo en 1 solo cuando cambie la parte nativa (plugins, permisos, ícono).
+      # Así los jugadores con una APK vieja reciben la APK nueva en vez de la actualización interna.
+      NAT: 1
       KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
       KS_ALIAS: ${{ secrets.KEY_ALIAS }}
     steps:
@@ -36,7 +39,14 @@ jobs:
           ls www | head
 
       - name: Marcar la versión dentro del juego
-        run: echo "{\"code\":${{ github.run_number }},\"repo\":\"${{ github.repository }}\"}" > www/version.json
+        run: echo "{\"code\":${{ github.run_number }},\"repo\":\"${{ github.repository }}\",\"nat\":$NAT}" > www/version.json
+
+      - name: Paquete de actualización dentro del juego
+        run: |
+          cd www
+          zip -qr -X "../web-${{ github.run_number }}-n$NAT.zip" . -x '.*' '*/.*'
+          cd ..
+          ls -la web-*.zip
 
       - name: Instalar Node
         uses: actions/setup-node@v4
@@ -116,6 +126,7 @@ jobs:
           files: |
             ProjectReborn-${{ github.run_number }}.apk
             ProjectReborn.apk
+            web-${{ github.run_number }}-n${{ env.NAT }}.zip
           prerelease: false
           make_latest: true
           body: |
@@ -131,7 +142,8 @@ jobs:
             3. ¡Listo! Ya puedes jugar.
 
             ### 🔄 Actualizaciones
-            Cuando salga una versión nueva, **el juego te avisa solo**. Descárgala e instálala encima: **no pierdes tu partida**.
+            Cuando salga una versión nueva, **el juego te avisa solo**. Toca **Actualizar ahora** y se actualiza dentro del juego, sin instalar nada: **no pierdes tu partida**.
+            Si el aviso dice **Descargar**, baja la APK nueva e instálala encima.
             Para más seguridad: perfil del Cazador → **Partida** → **Exportar partida** y guarda el código.
 
             ### ⚔️ Qué vas a encontrar
