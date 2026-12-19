@@ -28,4 +28,4 @@ Los carteles de las Ruinas del Velo ya no se cortan en los bordes ni se pisan en
 ### Tropas con íconos nuevos
 La ficha de cada tropa de la Legión muestra ataque, vida, botín y tiempo con íconos del juego.
   test!
-
+prueba 
