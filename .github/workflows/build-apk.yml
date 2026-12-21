@@ -3,6 +3,9 @@ name: Compilar APK
 on:
   push:
     branches: [ main ]
+    # subir capítulos del manga no compila una versión nueva
+    paths-ignore:
+      - 'manga/**'
   workflow_dispatch:
 
 permissions:
