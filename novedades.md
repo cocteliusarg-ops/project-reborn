@@ -1,3 +1,15 @@
+### El Jefe Errante ya aparece
+Cada miércoles sale en el mapa de Incursiones con su Puerta dorada y se queda hasta que lo ataques. Si lo vences: triple de Ámbar, una pieza de equipo, un Pergamino de Bendición y un Eco de Leyenda.
+
+### Noche Fantasma arreglada
+Los ataques de los martes ahora se anuncian desde que abres el juego, con tiempo para prepararte. Antes solo salían si entrabas justo en la hora anterior.
+
+### El rango del equipo ahora cuenta
+El bonus de cada pieza depende de su rango: una pieza de rango A o S es mucho más fuerte que una de rango bajo. Las de rango E y D dan menos que antes.
+
+### Botón Volver en el equipo
+Al abrir una pieza puedes volver al Inventario, al Arsenal o al Guardián desde donde la abriste.
+
 ### Manga por páginas
 El Manga del Velo ahora se lee página por página: desliza a los lados, toca el borde de la página o usa las flechas de abajo.
 
