@@ -1,3 +1,12 @@
+### Manga por páginas
+El Manga del Velo ahora se lee página por página: desliza a los lados, toca el borde de la página o usa las flechas de abajo.
+
+### Explorar más justo
+El costo de Explorar ahora depende del botín de las ruinas que se renuevan: la primera vez del día cuesta una parte pequeña de lo que vas a ganar, y sube si exploras varias veces.
+
+### Elige cuántas tropas sumar
+Al preparar un ataque puedes elegir si los botones + y − suman de 10, de 100 o de 1.000 tropas.
+
 ### Manga del Velo
 La historia de Project Reborn ilustrada, capítulo a capítulo, dentro del juego. Ábrelo desde tu Cazador, debajo de Crónicas del Velo. Cuando salga un capítulo nuevo verás el aviso rojo.
 
