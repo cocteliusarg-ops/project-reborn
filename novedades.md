@@ -1,29 +1,17 @@
-### Rango S de verdad
-Ya no salen del Portal ni de los logros: solo se consiguen con rescates raros en incursiones de Rango A y S. Los que se habían entregado antes se retiran y se devuelve el Ámbar y el Éter de sus estrellas.
+### Tu cuenta te acompaña
+Ahora se entra con una cuenta de Google. Tu partida sigue igual, se guarda sola y la recuperas en cualquier teléfono.
 
-### Incursiones más seguidas
-Las Puertas se renuevan cada 6 horas, con menos por tanda.
+### Nombre de Cazador
+Cambiarlo cuesta 100 gemas. Elige uno que te represente en el ranking.
 
-### Guía del Cazador
-Toca cualquier recurso para saber qué es, para qué sirve y de dónde sale. La Guía completa está en Cazador.
+### Enfermería por niveles
+Mejórala hasta el nivel 10 para salvar del 50 % al 75 % de tus caídos y tener más camas.
 
-### Ecos de Leyenda
-Ahora se ven y se usan: suben una estrella a tus Guardianes de Rango A o S sin gastar Ámbar.
+### Forja más rápida
+Los Arqueros y los Jinetes se entrenan en mucho menos tiempo.
 
-### Canje en la Forja
-¿Te sobran materiales? Cámbialos cada día por una receta que te falte, Corazones del Jefe o un Pergamino.
-
-### Legión renovada
-Ventanas nuevas con marco propio. Elige cuántas tropas forjar deslizando el dedo y mira tus heridos de un vistazo.
-
-### Renacidos a la vista
-Los Guardianes renacidos llevan su insignia R con el número. MÁX aparece solo cuando ya no les queda ningún renacer.
-
-### Jefes más justos
-Los jefes caen en cuanto su vida llega a cero, y aguantan según tu fuerza. Los monstruos de cada piso también resisten más y dejan más oro.
-
-### Ranking de Cazadores
-Compite en cuatro tablas: rango, piso de la Torre, incursiones y poder del ejército. Entra con tu cuenta para aparecer.
+### Muralla más justa
+Ahora suma 2 % de defensa por nivel, y las legiones que te invaden se ajustaron igual.
 
 ### Si el botón dice Descargar
 Instala la app encima de la que tienes. No desinstales el juego: así conservas tu partida.
