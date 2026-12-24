@@ -19,7 +19,7 @@ jobs:
       VNAME: 0.1.${{ github.run_number }}
       # NAT: súbelo en 1 solo cuando cambie la parte nativa (plugins, permisos, ícono).
       # Así los jugadores con una APK vieja reciben la APK nueva en vez de la actualización interna.
-      NAT: 2
+      NAT: 3
       KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
       KS_ALIAS: ${{ secrets.KEY_ALIAS }}
     steps:
