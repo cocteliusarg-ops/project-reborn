@@ -1,17 +1,20 @@
-### Guerras de clanes
-Tu clan contra otro: 3, 5 o 10 Cazadores por lado. Defiende tu torre, ataca dos veces y suma más estrellas que el rival.
+### Cuartel nuevo
+Un mapa hecho desde cero, con la Academia, el Almacén y el Refugio. Tus tropas cambian de aspecto cuando las asciendes.
 
-### Coloso de todo el servidor
-El último fin de semana de cada mes despierta un titán que nadie puede derribar solo. Hay cinco, cada uno con su punto débil, y los cofres dependen de tu daño.
+### Academia de la Legión
+14 ciencias que solo mejoran a tu ejército: más ataque, más vida, marchas más rápidas y tropas Avanzadas y Élite.
 
-### Coloso del clan
-Invócalo con los fondos del clan y derríbenlo entre todos en 48 horas.
+### Legiones y guarnición
+Cada legión lleva 50.000 tropas y puede crecer hasta 200.000. Manda varias al mismo objetivo y elige quién defiende tu base.
 
-### Clanes desde Rango D
-Ahora están en la pantalla principal. La Forja te espera en la Torre, el Cuartel o el Equipamiento.
+### Ruinas de nivel 8 a 12
+Tú eliges a cuál ir. Las bajas casi no pagan; las de tu nivel son un reto de verdad.
 
-### Venganza
-Si te atacan, ves quién fue y puedes devolver el golpe con 25 % más de botín.
+### Armaduras que valen
+Crear piezas cuesta más y las calidades se separan: una Legendaria es rara y se nota. Sube a +10 lo que de verdad vas a usar.
+
+### Los Guardianes cuestan más
+Los del Rango nuevo salen poco a poco, así que subir los que ya tienes vuelve a valer la pena.
 
 ### Y además
-Tareas de la semana con cofres, premios por invitar amigos, Inventario por páginas y un Coloso que revive a tiempo aunque no estés. Subir el Portal ahora desbloquea abrir de a 10, 25, 100 o todas.
+Batalla del Coloso renovada. Tus gemas y armaduras ahora se guardan en el servidor, así no se pierden ni se duplican. La Forja necesita internet.
