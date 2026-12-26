@@ -1,11 +1,17 @@
-### Nuevo logo
-Project Reborn estrena imagen en la entrada, la creación de tu Cazador y las tarjetas para compartir.
+### Arma tu propio set
+Cada pieza de tus Guardianes lleva atributos que tú eliges: hay para Combate, Caza, Incursión y Legión. Y 29 combinaciones secretas por descubrir.
 
-### Los clanes llegan pronto
-Funda el tuyo, súbelo de nivel con donaciones y venzan juntos a los jefes de las Puertas. Ya los estamos probando.
+### Encuentra a quien te falta
+Toca Buscar en una incursión: ves dónde está cada Guardián, lo traes y vuelve solo a su lugar. Mantén el dedo sobre cualquiera para ver su ficha.
 
-### Comparte tus registros
-Con un clan podrás mostrar tus asaltos, Incursiones y peleas de Liga para que todos vean el detalle.
+### Avisos que te guían
+Los puntos rojos ahora te dicen el motivo y te llevan directo.
 
-### La Liga vuelve pronto
-Grupos de 30 Cazadores, rivales de tu nivel y equipos que armas según los roles.
+### Portal sin límite
+Guarda todas las invocaciones que quieras y úsalas de una vez.
+
+### Liga más pareja
+Llevar dos Curadores ya no da tanta ventaja, y las peleas van siempre al mismo ritmo.
+
+### Y además
+Nueva pantalla de Equipamiento, golpes con efectos en la caza y un resumen que se toca al volver.
