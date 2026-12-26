@@ -1,17 +1,17 @@
-### Arma tu propio set
-Cada pieza de tus Guardianes lleva atributos que tú eliges: hay para Combate, Caza, Incursión y Legión. Y 29 combinaciones secretas por descubrir.
+### Guerras de clanes
+Tu clan contra otro: 3, 5 o 10 Cazadores por lado. Defiende tu torre, ataca dos veces y suma más estrellas que el rival.
 
-### Encuentra a quien te falta
-Toca Buscar en una incursión: ves dónde está cada Guardián, lo traes y vuelve solo a su lugar. Mantén el dedo sobre cualquiera para ver su ficha.
+### Coloso de todo el servidor
+El último fin de semana de cada mes despierta un titán que nadie puede derribar solo. Hay cinco, cada uno con su punto débil, y los cofres dependen de tu daño.
 
-### Avisos que te guían
-Los puntos rojos ahora te dicen el motivo y te llevan directo.
+### Coloso del clan
+Invócalo con los fondos del clan y derríbenlo entre todos en 48 horas.
 
-### Portal sin límite
-Guarda todas las invocaciones que quieras y úsalas de una vez.
+### Clanes desde Rango D
+Ahora están en la pantalla principal. La Forja te espera en la Torre, el Cuartel o el Equipamiento.
 
-### Liga más pareja
-Llevar dos Curadores ya no da tanta ventaja, y las peleas van siempre al mismo ritmo.
+### Venganza
+Si te atacan, ves quién fue y puedes devolver el golpe con 25 % más de botín.
 
 ### Y además
-Nueva pantalla de Equipamiento, golpes con efectos en la caza y un resumen que se toca al volver.
+Tareas de la semana con cofres, premios por invitar amigos, Inventario por páginas y un Coloso que revive a tiempo aunque no estés. Subir el Portal ahora desbloquea abrir de a 10, 25, 100 o todas.
