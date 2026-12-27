@@ -3,9 +3,18 @@ name: Compilar APK
 on:
   push:
     branches: [ main ]
-    # subir capítulos del manga no compila una versión nueva
+    # subir capítulos del manga o la página web no compila una versión nueva
     paths-ignore:
       - 'manga/**'
+      - 'img/**'
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - '*.xml'
+      - 'robots.txt'
+      - 'trailer.mp4'
+      - 'portada.jpg'
+      - '.nojekyll'
   workflow_dispatch:
 
 permissions:
