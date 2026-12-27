@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /panel.html
+Sitemap: https://cocteliusarg-ops.github.io/project-reborn/sitemap.xml
