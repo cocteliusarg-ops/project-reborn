@@ -6,6 +6,7 @@ on:
     # subir capítulos del manga o la página web no compila una versión nueva
     paths-ignore:
       - 'manga/**'
+      - 'sim/**'
       - 'img/**'
       - '*.html'
       - '*.css'
