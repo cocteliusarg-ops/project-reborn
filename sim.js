@@ -16,13 +16,13 @@ const vs=(a,b,fm,mas)=>{if(b===undefined||b===null||!hay()||fm(a)===fm(b))return
 /* ---------- los dos motores: 0 = juego actual, 1 = con tus cambios ---------- */
 const motor=i=>W[i]||(W[i]=(()=>{const w=new Worker(CWM),q={};let ok;const l=new Promise((s,n)=>{ok=s;w.onerror=e=>n(Error('El motor no abrió: '+(e.message||'revisa tu conexión')))});w.onmessage=e=>{const m=e.data;if(m.listo)return ok();const c=q[m.i];if(!c)return;if(m.p)return c.p&&c.p(m.p);delete q[m.i];m.e?c.n(Error(m.e)):c.s(m.r)};
  const go=async(f0,a,p)=>{await l;return new Promise((s,n)=>{const i=++nid;q[i]={s,n,p};w.postMessage({i,f:f0,a})})};return{go,fin(){w.terminate();Object.values(q).forEach(c=>c.n(Error('parado')));W[i]=null}}})());
-let CWM='sim/motor.js?v=bb67cdcb';
+let CWM='sim/motor.js?v=03598c3c';
 const punto=()=>cuenta.t==='real'?{cod:cuenta.cod}:cuenta.t==='nueva'?{nueva:1}:CU[cuenta.t][cuenta.r];
 async function prep(i){const m=motor(i);if(i)await m.go('ajusta',[per]);const k=JSON.stringify([cuenta.t,cuenta.r,cuenta.k,i&&per]);if(m.k!==k){const x=await m.go('parte',[punto()]);m.k=k;if(i)FB=x;else F=x}return m}
 const ambos=async(f0,a)=>{const n=hay()?2:1,r=await Promise.all([0,1].slice(0,n).map(async i=>(await prep(i)).go(f0,a)));return r};
 const srv=(t,a,b,n)=>Promise.all([P.rpc('sim_correr',{p_tipo:t,a,b:b||{},p_n:n||1,p_aj:{}})].concat(Object.keys(aj).length?[P.rpc('sim_correr',{p_tipo:t,a,b:b||{},p_n:n||1,p_aj:aj})]:[]));
 async function haz(t,fn){if(ocup)return;ocup=t;err='';dib();try{await fn()}catch(e){if(e.message!=='parado'){const m=String(e.message);err=/no_admin|sesi/.test(m)?'Tu sesión no tiene permiso. Entra de nuevo.':/fetch|network/i.test(m)?'Sin conexión con el servidor.':/ajuste/.test(m)?'Ese ajuste no se puede probar.':'No se pudo simular: '+m.slice(0,140)}}ocup='';dib()}
-async function abre(){if(L)return L;L=(async()=>{const[c,d]=await Promise.all([fetch('sim/cuentas.json?v=9fe036f0').then(r=>r.json()),P.rpc('sim_datos')]);CU=c;DAT=d;INF=await motor(0).go('info',[]);INF.g.forEach(g=>GI[g.id]=g);await prep(0)})();try{await L}catch(e){L=null;throw e}}
+async function abre(){if(L)return L;L=(async()=>{const[c,d]=await Promise.all([fetch('sim/cuentas.json?v=2da115ab').then(r=>r.json()),P.rpc('sim_datos')]);CU=c;DAT=d;INF=await motor(0).go('info',[]);INF.g.forEach(g=>GI[g.id]=g);await prep(0)})();try{await L}catch(e){L=null;throw e}}
 /* ---------- piezas de pantalla ---------- */
 const TB=[['recorrido','Recorrido'],['guardianes','Guardianes'],['puertas','Puertas'],['incursiones','Incursiones'],['caza','Caza'],['torre','Torre'],['legion','Legión'],['asaltos','Asaltos'],['coloso','Coloso'],['equipos','Liga y guerras'],['portal','Portal'],['forja','Forja'],['ajustes','Perillas'],['reales','Jugadores']];
 const tabla=(c,A,cl)=>`<div class="s-t ${cl||''}"><table><thead><tr>${c.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${A.map(r=>`<tr${r.cl?` class="${r.cl}"`:''}>${(r.c||r).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
