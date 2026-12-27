@@ -415,7 +415,7 @@ document.addEventListener('touchmove',e=>{if(!document.body.classList.contains('
 let gameLoaded=false,gameLoading=false;
 /* ---------- boot: carga todo al abrir la app ---------- */
 let gameScriptP=null,gameAssetsDone=false;
-function loadGameScript(){if(gameScriptP)return gameScriptP;gameScriptP=new Promise((res,rej)=>{let n=0;const tryLoad=()=>{n++;const sc=document.createElement('script');let ok=false;const to=setTimeout(()=>{if(ok)return;sc.remove();if(n<3)tryLoad();else{gameScriptP=null;rej()}},n===1?15000:25000);sc.src='game.js?v=445'+(n>1?'&r='+n:'');sc.onload=()=>{ok=true;clearTimeout(to);res()};sc.onerror=()=>{clearTimeout(to);sc.remove();if(n<3)setTimeout(tryLoad,1500);else{gameScriptP=null;rej()}};document.head.appendChild(sc)};tryLoad()});return gameScriptP}
+function loadGameScript(){if(gameScriptP)return gameScriptP;gameScriptP=new Promise((res,rej)=>{let n=0;const tryLoad=()=>{n++;const sc=document.createElement('script');let ok=false;const to=setTimeout(()=>{if(ok)return;sc.remove();if(n<3)tryLoad();else{gameScriptP=null;rej()}},n===1?15000:25000);sc.src='game.js?v=446'+(n>1?'&r='+n:'');sc.onload=()=>{ok=true;clearTimeout(to);res()};sc.onerror=()=>{clearTimeout(to);sc.remove();if(n<3)setTimeout(tryLoad,1500);else{gameScriptP=null;rej()}};document.head.appendChild(sc)};tryLoad()});return gameScriptP}
 function preloadList(L,onStep,conc){let n=0;const tot=L.length||1,q=L.slice();
  const one=u=>new Promise(res=>{const im=new Image();let d=false;const fin=()=>{if(d)return;d=true;n++;onStep&&onStep(n/tot);res()};const to=setTimeout(fin,8000);im.onload=()=>{(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{clearTimeout(to);fin()})};im.onerror=()=>{clearTimeout(to);fin()};im.src=u});
  const w=()=>q.length?one(q.shift()).then(w):Promise.resolve();return Promise.all(Array.from({length:conc||6},w))}
@@ -4410,8 +4410,11 @@ async function onLogin(first){const P=onPl();if(!P){R.note('La cuenta de Google 
 async function onEnter(first){const r=onRes(),me0=await onRpc('entrar',{p_nombre:r.nombre,p_rango:r.rango,p_nivel:r.nivel,p_piso:r.piso});if(me0.susp){ON.me=null;adSus(me0);return}adSus(null);ON.me=me0;if(me0.hora){tkSet(Date.parse(me0.hora));TK.at=0;setTimeout(tkSync,1500)}adMant(me0.mant);if(await adRein(me0,first))return;if(me0.nom&&S().onb&&S().name!==me0.nom){S().name=me0.nom;R.save();hud();R.note('Tu nombre ahora es '+me0.nom)}
  const M=onJ('reborn_nube')||{},me=ON.me,mine=M.uid===me.id;
  if(first){if(me.rev)await onDown();return}
- if(!S().onb)return;
- if(!me.rev){onJ('reborn_nube',{uid:me.id,rev:0});await onUp()}
+  if(!S().onb)return;
+  if(M.uid&&!mine){if(me.rev){R.note('Abriendo la partida de esta cuenta…');await onDown();return}
+   try{localStorage.setItem('reborn_otra',JSON.stringify({uid:M.uid,s:localStorage.getItem(SAVEK)}))}catch(_){}
+   window.__lockSave=1;localStorage.removeItem(SAVEK);onJ('reborn_nube',{uid:me.id,rev:0});R.note('Cuenta nueva: empiezas desde cero');setTimeout(()=>location.reload(),900);return}
+  if(!me.rev){onJ('reborn_nube',{uid:me.id,rev:0});await onUp()}
  else if(mine&&(M.rev===me.rev||me.aparato===onDev())){onJ('reborn_nube',{uid:me.id,rev:me.rev,at:Date.parse(me.actualizado)||0});ON.st='ok'}
  else onAsk(me);
  onMail();onRe();pvSync().catch(()=>{});lqSync().catch(()=>{});clSync().then(()=>gwSync()).catch(()=>{});cbSync().catch(()=>{});aqSync();setTimeout(bvSync,1200)}
@@ -6415,7 +6418,7 @@ window.Game={
   ['slash','claw','orb','boom','wisp'].forEach(n=>L.push('vfx/'+n+'.webp'));L.push('farm/plot.webp');for(let n=1;n<=9;n++)[1,2,3,4].forEach(k=>L.push('farm/t'+n+'_'+k+'.webp'));FVIMG.forEach(v=>L.push('farm/v'+v+'.webp?v=2'));['card','card_s','card_v','chest','chest_open','doors','gate','panel_red','panel_gold','btn_gold','plate','notif_red'].forEach(n=>L.push('ui/'+n+'.webp'));
   ['cofre','coleccion','ecos','esencia','eter','gemas','incursion','mercado','oro','ambar','poder','portal','racha','sobre','toque'].forEach(n=>L.push('ic/'+n+'.webp'));return L},
  mount(el){root=el;if(!window.__imgRetry){window.__imgRetry=1;document.addEventListener('error',ev=>{const t=ev.target;if(!t||t.tagName!=='IMG')return;const n=+(t.dataset.rt||0);if(n>=3)return;t.dataset.rt=n+1;const u=t.getAttribute('src')||'';if(!u||u.startsWith('data:'))return;setTimeout(()=>{t.src=u.replace(/[?&]rt=\d+/,'')+(u.includes('?')?'&':'?')+'rt='+(n+1)},900*(n+1))},true)}if(!document.getElementById('gcss')){const s=document.createElement('style');s.id='gcss';s.textContent=css;document.head.appendChild(s)}else document.getElementById('gcss').textContent=css;
-  root.addEventListener('click',onClick);this.show()},
+  root.addEventListener('click',e=>onClick(e));this.show()},
  show(){if(!root)return;shown=true;if(!window.__dec){window.__dec=[];setTimeout(()=>['ui/gate.webp','ui/chest.webp','ui/doors.webp','farm/plot.webp','farm/v1.webp'].forEach(u=>{const i=new Image();i.src=u;window.__dec.push(i);i.decode&&i.decode().catch(()=>{})}),1200)}const g=G();try{ulMig()}catch(_){}gateCheck();if(g.floor>floorCap())g.floor=floorCap();boardTick();draw();last=0;if(!loop)loop=requestAnimationFrame(frame);
   if(!Object.keys(g.col).length&&document.body.classList.contains('story')){setTimeout(()=>{if(shown)this.show()},700)}
   else if(!Object.keys(g.col).length){g.col.soldado={l:1,s:0,e:0};g.field=['soldado'];g.ulA=0;g.ulS={};g.e100=1;g.floor=g.maxF=1;g.kills=0;g.dmg=0;g.beat={};g.tut=1;g.tutS='ini';g.seen={};g.lgOn=0;g.farm={v:1,n:1,p:Array(FMAX).fill(null),sd:0,tr:[],trN:1};R.save();draw();
@@ -6445,6 +6448,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')backNav()});
 document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden)R.save();else{last=0;hud()}});
 /* gancho para el simulador de balance (solo fuera del APK) */
 if(DEV)window.RBX={swStr,swPow,swTrip,swHeal,swWp,swRM,swSum,swHosCap,G,S,R,RK,RB,ROSTER,byId,rankIdx,FPZ,hpOf,isBoss,bossT,gDps,gPow,marca,upCost,evoCost,evoEter,MAXL,SLOTS_BY,portOdds,guardHit,ATK,awCost,safeMin,swFight,swNd,swHos,swHosCap,swHosC,swWp,LGN,LGK,swS,swOpenN,swMx,swBatch,swCost,swHeal,altRev,altRevCap,eqG,forgeCost,ascCost,eqCap,EQMAXL,lootOf,seedY,vMul,migCost,canRate,canN,eterB,goldB,swCost,swUpC};
+/* ---------- registro del día (viaja con la partida): sirve para ajustar el balance con datos reales ---------- */
+const rgF=()=>{const g=G();return[g.oro||0,g.eter||0,g.amb||0,g.gems||0,g.es||0,g.ins||0,(g.portal||{}).c||0,rgX]};let rgX=0,rgP=[],rgT=null,rgA=null;
+const rgH=()=>{const g=G(),d=R.today();let x=g.rg;if(!x||x.d!==d)x=g.rg={d,m:{},s:0,v:0,...(x&&x.d?{y:{d:x.d,m:x.m,s:x.s,v:x.v}}:{})};return x};
+const rgM=(n,D)=>{if(!D.some(v=>v))return;const m=rgH().m,q=m[n]||(m[n]=[0,0,0,0,0,0,0,0]);D.forEach((v,i)=>{q[i]=i===7?+(q[i]+v).toFixed(3):Math.round(q[i]+v)});if(rgA)D.forEach((v,i)=>rgA[i]+=v)};
+const rgW=(n,f)=>function(...a){if(!S().onb||!S().g)return f.apply(this,a);const o=rgF(),h=[0,0,0,0,0,0,0,0];rgP.push(h);try{return f.apply(this,a)}finally{rgP.pop();try{const D=rgF().map((v,i)=>v-o[i]),up=rgP[rgP.length-1];if(up)D.forEach((v,i)=>up[i]+=v);rgM(typeof n==='function'?n(a):n,D.map((v,i)=>v-h[i]))}catch(_){}}};
+const RGC={up:'Subir Guardianes',evo:'Subir Guardianes',awk:'Subir Guardianes',claim:'Cofre',daily:'Regalos y tareas',gfree:'Regalos y tareas',dac:'Regalos y tareas',wac:'Regalos y tareas',wab:'Regalos y tareas',dsc:'Regalos y tareas',dlyclaim:'Regalos y tareas',lgall:'Regalos y tareas',fharv:'Bosque',canall:'Cantera',canpick:'Cantera',plv:'Mejorar Portal',fbuy:'Parcelas y semillas',fplant:'Parcelas y semillas',fmig:'Migrar valle',swup:'Cuartel, Muralla y Enfermería',swwl:'Cuartel, Muralla y Enfermería',swhl:'Cuartel, Muralla y Enfermería',swdo:'Entrenar tropas',swatk:'Ruinas',eqf:'Equipo del Cazador',eqa:'Equipo del Cazador',hqup:'Mejoras del Cuartel General',relup:'Reliquias',mkb:'Gemas',altr:'Altar',gequp:'Forja',crf:'Forja',geqcr:'Forja'};
+const rgK=a=>{try{const b=a[0].target.closest('button');for(const k in b.dataset)if(RGC[k])return RGC[k]}catch(_){}return'Otros'};
+{const h0=hxp;hxp=n=>{if(!S().pend&&n>0)rgX+=n/xpRank()*100;return h0(n)}}
+kill=rgW('Puertas',kill);claimAll=rgW('Incursiones',claimAll);cotoCollect=rgW('Tierras de Caza',cotoCollect);trTick=rgW('Tierras de Caza',trTick);portUse=rgW('Portal',portUse);twFight=rgW('Torre',twFight);swTick=rgW('Ruinas',swTick);hbFight=rgW('Jefes de región',hbFight);msClaim=rgW('Regalos y tareas',msClaim);ulGift=rgW('Regalos y tareas',ulGift);gdayBuy=rgW('Regalos y tareas',gdayBuy);openPack=rgW('Reliquias',openPack);swColPay=rgW('Coloso',swColPay);onClick=rgW(rgK,onClick);
+/* lo que cambia fuera de esas acciones (ventanas, premios en línea) queda como Otros para que la cuenta cierre */
+const rgCie=()=>{if(!S().onb||!S().g||window.__lockSave)return;const n=rgF();if(rgT)rgM('Otros',n.map((v,i)=>v-rgT[i]-rgA[i]));rgT=rgF();rgA=[0,0,0,0,0,0,0,0]};
+let rgU=0;setInterval(()=>{try{if(document.hidden||!S().onb||!S().g)return;const x=rgH();if(Date.now()-rgU>45e4)x.v=(x.v||0)+1;rgU=Date.now();x.s=(x.s||0)+5;rgCie()}catch(_){}},5000);
 
 /* ================= SIMULADOR: juega con las funciones reales del juego ================= */
 const MOTOR=(()=>{
@@ -6578,7 +6593,7 @@ Object.assign(MOTOR,{
  ajusta(o){MOTOR.perillas(o);return 1},
  async parte(o){/* {nueva}|{json}|{cod} */if(o.cod){const j=await unpackSave(o.cod);MOTOR.cargaEst(j)}else if(o.j)MOTOR.cargaEst(o.j,o.t);else MOTOR.nueva(7);return MOTOR.ficha()},
  instantaneas(){return MOTOR.inst()},json(){return{t:__P.hora(),j:MOTOR.copia()}},
- ficha(){const g=G(),q=MOTOR.resumen();q.mats={...twS().mats};q.gs=Object.keys(g.col).filter(id=>byId[id]).map(id=>{const s=st(id),x=byId[id];return{id,l:s.l,s:s.s,aw:s.aw||0,rb:s.rb||0,p:Math.round(gPow(x,s)),d:Math.round(gDps(x,s)),lq:Math.round(lqP(id)),eq:geqOf(s).map(it=>({s:it.s,r:it.r,q:it.q,l:it.l||0}))}}).sort((a,b)=>b.p-a.p);q.liga=lqBest().slice(0,5);q.pow=swPow();q.fx=aqFx();q.hl=hlLv();q.cap=swLgC();q.nmar=swMx();return q},
+ ficha(){const g=G(),q=MOTOR.resumen();q.mats={...twS().mats};q.gs=Object.keys(g.col).filter(id=>byId[id]).map(id=>{const s=st(id),x=byId[id];return{id,l:s.l,s:s.s,aw:s.aw||0,rb:s.rb||0,p:Math.round(gPow(x,s)),d:Math.round(gDps(x,s)),lq:Math.round(lqP(id)),eq:geqOf(s).map(it=>({s:it.s,r:it.r,q:it.q,l:it.l||0}))}}).sort((a,b)=>b.p-a.p);q.liga=lqBest().slice(0,5);q.rg=g.rg||null;q.pow=swPow();q.fx=aqFx();q.hl=hlLv();q.cap=swLgC();q.nmar=swMx();return q},
  /* convierte 5 casillas editadas en lo que el juego le manda al servidor, con el equipo creado de verdad */
  equipo(L){return MOTOR.con(()=>{const g=G(),A=armS();A.cap=9e3;L.forEach(x=>{if(!byId[x.id])return;const s=g.col[x.id]={l:x.l||1,s:x.s||0,aw:x.aw||0,e:0,rb:x.rb||0};if(x.real)return;if(x.q!=null&&x.q>=0){s.eq={};const r=Math.min(RK.indexOf(byId[x.id].r),x.er==null?5:x.er);GSQ.forEach(sl=>{const it=geqNew(r,clsOf(x.id),sl,x.q);it.v=1;it.l=x.m||0;it.f=[];s.eq[sl]=it.i})}});return lqSend(L.map(x=>x.id).filter(id=>byId[id]))})},
  enviaLiga(ids){return lqSend((ids&&ids.length?ids:lqBest()).filter(id=>G().col[id]))},
