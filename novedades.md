@@ -1,11 +1,8 @@
-### Mapa del Velo
-Tu base ahora tiene un lugar en el mapa, junto a las de otros Cazadores. Entra desde Ruinas, en el botón Mapa.
+### Invocar es más rápido
+Un solo botón usa siempre la mayor cantidad que permite tu Portal: de 10 al empezar hasta 500.
 
-### Las marchas tardan
-Tus tropas viajan, pelean al llegar y vuelven con el botín. Puedes cancelar en el camino: tardan en volver lo que llevaban avanzado.
+### Mira lo que sale
+Los Guardianes aparecen encima del Portal, uno arriba del otro. Si sale uno que no tienes, se detiene para mostrártelo.
 
-### Te avisan antes de atacarte
-Ves quién viene y cuánto le falta. Las tropas que acaban de volver descansan un minuto antes de poder entrar al Refugio.
-
-### Escudos y topes por Rango
-El Pergamino de Escudo del Mercado protege tu base 8 horas. Cuartel, Muralla y Enfermería tienen un tope según tu Rango; nadie pierde lo que ya tiene.
+### Nombres de clan
+Los nombres que parecen oficiales quedan reservados.
