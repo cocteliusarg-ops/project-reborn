@@ -1,8 +1,11 @@
-### Invocar es más rápido
-Un solo botón usa siempre la mayor cantidad que permite tu Portal: de 10 al empezar hasta 500.
+### Avanzas con el juego cerrado
+Tu equipo sigue despejando pisos hasta el próximo Jefe y ahí te espera. El Jefe lo peleas tú.
 
-### Mira lo que sale
-Los Guardianes aparecen encima del Portal, uno arriba del otro. Si sale uno que no tienes, se detiene para mostrártelo.
+### Refuerzos y mudanza
+Manda tropas a defender la base de un compañero de clan, y toca un lugar vacío del mapa para mudar la tuya. La primera vez es gratis con clan.
 
-### Nombres de clan
-Los nombres que parecen oficiales quedan reservados.
+### Acechadores
+Tropas que solo espían. Cuantos más mandes, mejor el informe. La Academia tiene dos ciencias nuevas.
+
+### Ruinas públicas
+Pocas, con gran botín y a la vista de todos: al tocarlas ves quién va y a qué hora vuelve.
