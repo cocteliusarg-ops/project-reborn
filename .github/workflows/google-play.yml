@@ -1,0 +1,130 @@
+name: Paquete para Google Play
+
+# Solo se arma cuando cambia play/version.txt. No toca el APK ni las actualizaciones de los jugadores.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'play/version.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    env:
+      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+      KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+    steps:
+      - name: Descargar el proyecto
+        uses: actions/checkout@v4
+
+      - name: Comprobar la clave de firma
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ] || [ -z "$KS_ALIAS" ]; then
+            echo "::error::Faltan los secretos KEYSTORE_BASE64, KEYSTORE_PASSWORD o KEY_ALIAS en Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          echo "$KS_B64" | base64 -d > reborn.jks
+
+      - name: Descomprimir el juego
+        run: |
+          for z in *.zip; do unzip -o -q "$z"; done
+          ls www | head
+
+      - name: Versión para la tienda
+        run: |
+          V=$(tr -d '[:space:]' < play/version.txt)
+          echo "VNAME=$V" >> $GITHUB_ENV
+          echo "VCODE=$(date -u +%y%m%d%H)" >> $GITHUB_ENV
+          # sin repositorio: en Google Play el juego no se actualiza solo ni ofrece el APK, de eso se encarga la tienda
+          echo "{\"code\":\"$V\",\"nat\":3,\"play\":1}" > www/version.json
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Guardar descargas de Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-reborn-${{ hashFiles('package.json') }}
+          restore-keys: gradle-reborn-
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear proyecto Android
+        run: npx cap add android
+
+      - name: Android 16 (API 36), lo que pide Google Play
+        run: |
+          sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]*/targetSdkVersion = 36/' android/variables.gradle
+          echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
+          cat android/variables.gradle
+
+      - name: Generar ícono y pantalla de inicio
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#0a0818' --splashBackgroundColor '#060612'
+
+      - name: Vertical, firma fija y número de versión
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/<activity/<activity android:screenOrientation="portrait"/' $M
+          grep -q screenOrientation $M
+          cp reborn.jks android/app/reborn.jks
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              defaultConfig {
+                  versionCode System.getenv("VCODE").toInteger()
+                  versionName System.getenv("VNAME")
+              }
+              signingConfigs {
+                  reborn {
+                      storeFile file("reborn.jks")
+                      storePassword System.getenv("KS_PASS")
+                      keyAlias System.getenv("KS_ALIAS")
+                      keyPassword System.getenv("KS_PASS")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.reborn
+                      minifyEnabled false
+                  }
+              }
+          }
+          GRADLE
+
+      - name: Copiar el juego al proyecto
+        run: npx cap sync android
+
+      - name: Compilar el paquete firmado
+        run: |
+          cd android
+          chmod +x gradlew
+          for i in 1 2 3; do
+            if ./gradlew bundleRelease --no-daemon; then exit 0; fi
+            echo "Intento $i falló, reintentando en $((i*60)) segundos..."
+            sleep $((i*60))
+          done
+          exit 1
+
+      - name: Guardar el paquete
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProjectReborn-GooglePlay
+          path: android/app/build/outputs/bundle/release/app-release.aab

@@ -16,6 +16,8 @@ on:
       - 'trailer.mp4'
       - 'portada.jpg'
       - '.nojekyll'
+      - 'play/**'
+      - '.github/workflows/google-play.yml'
   workflow_dispatch:
 
 permissions:
