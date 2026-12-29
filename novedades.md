@@ -1,11 +1,8 @@
-### Jefes con combate nuevo
-Esquiva sus ataques, golpea la herida y rompe la cúpula. Al llenar el Quiebre, el jefe recibe casi el doble de daño. También puedes usar AUTO.
+### Botón Atrás arreglado
+Cada toque cierra una sola pantalla. En la principal, dos toques cierran el juego del todo y guardan tu partida.
 
-### Cada Guardián pelea a su manera
-Tajos, flechas, relámpagos, mordidas y magia. Con 5 estrellas tienen un remate.
-
-### Progreso más seguro
-Tropas, misiones, logros y gemas ahora los cuenta el servidor.
+### Calculadora en Discord
+Escribe /calcular y prueba una batalla antes de pelearla. Una gratis al día.
 
 ### Avanzas con el juego cerrado
 Tu equipo sigue despejando pisos hasta el próximo Jefe y ahí te espera. El Jefe lo peleas tú.

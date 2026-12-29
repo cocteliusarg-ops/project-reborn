@@ -24,7 +24,7 @@ const cl=function(){return EL};for(const k of ['Image','Audio','AudioContext','w
 def('addEventListener',nada);def('removeEventListener',nada);def('matchMedia',()=>({matches:false,addEventListener:nada,addListener:nada}));def('getComputedStyle',()=>({getPropertyValue:()=>''}));def('innerWidth',390);def('innerHeight',844);def('devicePixelRatio',1);def('scrollTo',nada);def('alert',nada);def('history',{pushState:nada,replaceState:nada});
 })();
 
-__K={"niv": 0.05, "est": 1.3, "des": 0.15, "ucb": 0.9, "ucl": 1.08, "eva": 0.312, "eve": 25, "jef": 4.5, "lor": 6, "xpf": 0.4, "nxb": 55, "idl": 0.5, "pmi": 2.5, "pml": 0.007, "pet": 0.011, "ibo": 0.85, "ior": 2, "iet": 1.45, "trn": 0.375, "evn": 1, "vmu": 0.5, "mig": 11000, "plo": 600, "can": 30, "lgc": 0.22, "lgb": 50, "lgp": 0.03, "lue": 15, "luo": 75, "cro": 3, "geo": 90, "tpb": 35, "tpa": 1.0577, "tpc": 1.0254, "twe": 8, "two": 40};__P.ver=241;
+__K={"niv": 0.05, "est": 1.3, "des": 0.15, "ucb": 0.9, "ucl": 1.08, "eva": 0.312, "eve": 25, "jef": 4.5, "lor": 6, "xpf": 0.4, "nxb": 55, "idl": 0.5, "pmi": 2.5, "pml": 0.007, "pet": 0.011, "ibo": 0.85, "ior": 2, "iet": 1.45, "trn": 0.375, "evn": 1, "vmu": 0.5, "mig": 11000, "plo": 600, "can": 30, "lgc": 0.22, "lgb": 50, "lgp": 0.03, "lue": 15, "luo": 75, "cro": 3, "geo": 90, "tpb": 35, "tpa": 1.0577, "tpc": 1.0254, "twe": 8, "two": 40};__P.ver=242;
 {
 const KEY='reborn_v1';
 const RANKS=['E','D','C','B','A','S'];
@@ -415,7 +415,7 @@ document.addEventListener('touchmove',e=>{if(!document.body.classList.contains('
 let gameLoaded=false,gameLoading=false;
 /* ---------- boot: carga todo al abrir la app ---------- */
 let gameScriptP=null,gameAssetsDone=false;
-function loadGameScript(){if(gameScriptP)return gameScriptP;gameScriptP=new Promise((res,rej)=>{let n=0;const tryLoad=()=>{n++;const sc=document.createElement('script');let ok=false;const to=setTimeout(()=>{if(ok)return;sc.remove();if(n<3)tryLoad();else{gameScriptP=null;rej()}},n===1?15000:25000);sc.src='game.js?v=484'+(n>1?'&r='+n:'');sc.onload=()=>{ok=true;clearTimeout(to);res()};sc.onerror=()=>{clearTimeout(to);sc.remove();if(n<3)setTimeout(tryLoad,1500);else{gameScriptP=null;rej()}};document.head.appendChild(sc)};tryLoad()});return gameScriptP}
+function loadGameScript(){if(gameScriptP)return gameScriptP;gameScriptP=new Promise((res,rej)=>{let n=0;const tryLoad=()=>{n++;const sc=document.createElement('script');let ok=false;const to=setTimeout(()=>{if(ok)return;sc.remove();if(n<3)tryLoad();else{gameScriptP=null;rej()}},n===1?15000:25000);sc.src='game.js?v=486'+(n>1?'&r='+n:'');sc.onload=()=>{ok=true;clearTimeout(to);res()};sc.onerror=()=>{clearTimeout(to);sc.remove();if(n<3)setTimeout(tryLoad,1500);else{gameScriptP=null;rej()}};document.head.appendChild(sc)};tryLoad()});return gameScriptP}
 function preloadList(L,onStep,conc){let n=0;const tot=L.length||1,q=L.slice();
  const one=u=>new Promise(res=>{const im=new Image();let d=false;const fin=()=>{if(d)return;d=true;n++;onStep&&onStep(n/tot);res()};const to=setTimeout(fin,8000);im.onload=()=>{(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{clearTimeout(to);fin()})};im.onerror=()=>{clearTimeout(to);fin()};im.src=u});
  const w=()=>q.length?one(q.shift()).then(w):Promise.resolve();return Promise.all(Array.from({length:conc||6},w))}
@@ -4059,13 +4059,6 @@ setInterval(()=>{try{ulTick()}catch(_){}},1500);
 if(DEV)window.RBH={gx,gxLd,GXI,gxStep,gaDo,GX,GAS,gaOpen:()=>gaOpen(),gaDraw:()=>gaDraw(),pvSync:()=>pvSync(),swQ:n=>{swQty=n},cbS:()=>cbSync(),cbG:()=>cbGl(),cbA:t=>cbAtk(t),ptCalc,hzIdeal,sdS,sdN,fcSet,rcHas,GSL,SETZ,CMAT,AC,acV,daL,daS,acS,sheetLogros,ulOn,UL,tutStart,ulGift,geqAll,gearP,craft,sheetTaller,sheetGeq,geqNew,rcLearn,rcK,armS,mAdd,geqMn,crfCost,GQP,setB,st,geqAuto,sheetWear,crFx,thOf,thRes,misP,misAuto,misPlan,misSend,TH,sheetMis,claimExp,teamPow,chance,safeMin,agiF,hqMarch,durF,busy,hbAuto,geqCost,geqScrapL,hbEnd,boardTick,HBCD,setHb:r=>{hbR=r;hbSel=hbAuto()},ptCalc,hzReq,hPow,trTick,cotoCollect,ptAuto,ptSend,ptOpen,ptNew,ptSync,cotoPend,ptEnd,openHunt,evoCost,evoEter,trNeed,evoNeed,gPow,lootOf,genBoard,xpRank,xpMisH,goldB,eterB,byId,ROSTER,set:(r,z)=>{cotoR=r;ptZ=z},ptMig,hzOpen,fS,upNow,hbS,hbReq,hbSheet,hbFight,hbLoot,domLv,hbSim,hbEst,hbAvail,clsOf,lgUnits,lgSim,ptPlan,huntFree,legN,gDps,z:{rollG,enemyAt,goldN,goldOf,sm,needK,bossT,NEEDF,dps,hxp,xpFloor,FPZ,slotsN,plotCost,harvest,seedCost,sdT,SEEDS,plotSt,msS,msList,msRw,applyLoot,pEter,portOdds,portCost,portGold,portHrs,pzN,PORT_MAX,PORTBUY,portGoldCost,idleAmt,bossEter,bossGold,gateLoot,hLv,rankIdx,portTick,dupEter,isBoss,eqG,eqOn,forgeCost,EQMAXL,FMAX,geqMake,qRoll,QT,geqBest:id=>geqAuto(id),SHARE:()=>1,SETN,GSL,CMAT,rcHas,hbAvail,G}};
 if(DEV)window.RBG={make:(r,q,s)=>geqMake(r,q,s)};
 
-/* ---------- Botón atrás (Android y flechas) ---------- */
-function backAct(){if(gfOn()){gfClose();return true}if(lnF&&document.querySelector('#swpop.on')){lnF=null;swPopClose();return true}if(crNow){crClose();return true}const md=document.querySelector('#modal.on');if(md){const b=md.querySelector('[data-mb].ghost')||md.querySelector('[data-mb="0"]');if(b)b.click();return true}
- if($('#sheet')&&$('#sheet').classList.contains('on')){const bk=$('#sheet [data-geqbk]');if(bk){bk.click();return true}closeSheet();return true}
- const C=[[()=>hbF,hbEnd],[()=>huntOpen,closeHunt],[()=>cotoOpen,closeCoto],[()=>swfOpen,closeSwf],[()=>swmOpen,closeSwm],[()=>aqOp(),aqClose],[()=>swqOpen,closeSwq],[()=>cantOpen,closeCant],[()=>farmOpen,closeFarm],[()=>valOpen,closeVal],[()=>twOpen,closeTorre],[()=>lgOpen,closeLiga],[()=>!!adOp(),adBack],[()=>!!clOp(),closeClan],[()=>!!ezOn(),closeEqs],[()=>hqOpen,closeHQ],[()=>mgOpen,mgClose]];
- for(const [on,cl] of C){try{if(on()){cl();return true}}catch(_){}}return false}
-try{const CA=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(CA&&CA.addListener)CA.addListener('backButton',()=>{if(!backAct()){try{CA.minimizeApp&&CA.minimizeApp()}catch(_){}}})}catch(_){}
-
 /* ---------- Manga: capítulos en la carpeta manga/ del repositorio (cap01_01.webp, cap01_02.webp…) ---------- */
 let mgOpen=false,mgBusy=null;
 const MG_REPO=()=>(APPV&&APPV.repo)||'cocteliusarg-ops/project-reborn';
@@ -4956,10 +4949,10 @@ function sealCheck(){try{const g=G();if(!g||!g.col)return;if(!g.sealW)g.sealW={}
 setInterval(sealCheck,8000);setTimeout(sealCheck,3000);
 /* ---------- Novedades de la versión ---------- */
 function novParse(s){const out=[];String(s).replace(/\r/g,'').split(/^###\s+/m).slice(1).forEach(b=>{const L=b.split('\n'),h=L.shift().trim(),p=L.join(' ').replace(/\s+/g,' ').trim();if(h)out.push([h,p])});return out.slice(0,12)}
-const NOVV=241,GVER=241,NOVS=[["Jefes con combate nuevo", "Esquiva, rompe su cúpula y golpea su herida. Llena el Quiebre y recibe casi el doble de daño. También puedes usar AUTO."], ["Cada Guardián pelea a su manera", "Tajos, flechas, relámpagos, mordidas y magia. Con 5 estrellas tienen un remate."], ["Progreso más seguro", "Tropas, misiones, logros y gemas ahora los cuenta el servidor."]];
+const NOVV=242,GVER=242,NOVS=[["Botón Atrás arreglado", "Cada toque cierra una sola pantalla. En la principal, dos toques cierran el juego del todo y guardan tu partida."], ["Calculadora en Discord", "Escribe /calcular y prueba una batalla antes de pelearla. Una gratis al día."], ["Jefes con combate nuevo", "Esquiva, rompe su cúpula y golpea su herida. También puedes usar AUTO."]];
 function novCheck(){let S0;try{S0=S();G()}catch(_){S0=null}if(!S0||!S0.name)return setTimeout(novCheck,5000);if(S0.novV>=NOVV)return;const old=S0.novV;S0.novV=NOVV;R.save();if(old===undefined&&(!(G().maxF>1)||!G().ulA))return;
  const go=()=>{if(!document.querySelector('#stage')||document.querySelector('#modal.on')||document.querySelector('#rvl.on')||document.body.classList.contains('intro')||document.body.classList.contains('story'))return setTimeout(go,3000);
-  R.modal({tag:'NOVEDADES',c:'gold',h:'¡Juego actualizado!',html:`<div class="novl">${NOVS.map(([h,p])=>`<p><b>${h}</b><span>${p}</span></p>`).join('')}</div><a class="novk" href="https://cocteliusarg-ops.github.io/project-reborn/noticias.html#v241" target="_blank" rel="noopener">Leer la noticia completa</a>`,b:[{t:'¡A jugar!',cls:'gold'}]})};setTimeout(go,4000)}
+  R.modal({tag:'NOVEDADES',c:'gold',h:'¡Juego actualizado!',html:`<div class="novl">${NOVS.map(([h,p])=>`<p><b>${h}</b><span>${p}</span></p>`).join('')}</div><a class="novk" href="https://cocteliusarg-ops.github.io/project-reborn/noticias.html#v242" target="_blank" rel="noopener">Leer la noticia completa</a>`,b:[{t:'¡A jugar!',cls:'gold'}]})};setTimeout(go,4000)}
 setTimeout(novCheck,1500);
 try{if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.body.classList.add('natv')}catch(_){}
 try{const D=document.documentElement.style,A=u=>`url(${new URL(aU(u),location.href)})`;D.setProperty('--st1',A('at/estrella.webp'));D.setProperty('--st0',A('at/estrella0.webp'))}catch(_){}
@@ -4986,8 +4979,8 @@ const avBox=()=>{const S0=S(),r=RK[rankIdx()];return `<div class="fhead"><span>T
  <div class="fhead"><span>AJUSTES</span></div><div class="svbox"><button class="tgl ${S0.sound!==false?'on':''}" data-tgs="sound" type="button"><span>Efectos de sonido y vibración</span><i></i></button><button class="tgl ${S0.lobby!==false?'on':''}" data-tgs="lobby" type="button"><span>Música</span><i></i></button><button class="tgl ${S0.lite?'on':''}" data-tgs="lite" type="button"><span>Ahorro de batería <small style="display:block;font-weight:500;color:#9fb0d0">Menos efectos. Ideal para teléfonos lentos.</small></span><i></i></button><p class="small muted" style="margin:4px 0 0;text-align:center">Project Reborn · creado por Joao Ferreira</p></div>`};
 function avPhoto(f){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{try{const W=360,H=480,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;x.drawImage(im,(W-w)/2,Math.min(0,(H-h)*.3),w,h);S().avp=c.toDataURL('image/jpeg',.82);R.save();URL.revokeObjectURL(u);sheetHunter();hud();R.note('Foto actualizada')}catch(_){R.note('No se pudo usar esa foto')}};im.onerror=()=>R.note('No se pudo abrir esa foto');im.src=u}
 const NM_C=100,nmFree=()=>(S().name||'Cazador')==='Cazador';
-function avName(){const fr=nmFree();R.modal({tag:'SISTEMA',h:'Cambiar nombre',p:fr?'Este primer cambio es gratis. Los siguientes cuestan '+NM_C+' gemas.':'Cambiar de nombre cuesta '+NM_C+' gemas. Tienes '+fmt(G().gems||0)+'.',html:`<input id="avNm" maxlength="16" value="${esc0(S().name||'')}" style="width:100%;min-height:48px;background:#020812;border:1px solid var(--line);border-radius:4px;color:#fff;padding:0 12px;font-size:16px"><p class="small muted" style="margin:6px 0 0">Entre 3 y 16 caracteres: letras, números, espacios y - _ .</p>`,b:[{t:'Cancelar',cls:'ghost'},{t:fr?'Guardar':'Pagar '+NM_C,cls:'gold',f:()=>{const g=G(),NM=window.RBNAME,e=document.getElementById('avNm').value,v=NM?NM.clean(e):e.trim().slice(0,16);if(NM?!NM.ok(v):v.length<3){R.note('Entre 3 y 16 caracteres, con al menos una letra. Solo letras, números, espacios y - _ .');return}
- if(v===S().name){R.note('Ese ya es tu nombre');return}if(!nmFree()){if((g.gems||0)<NM_C){R.note('Te faltan '+fmt(NM_C-(g.gems||0))+' gemas para cambiar de nombre');return}g.gems-=NM_C}S().name=v;R.save();R.render&&R.render();sheetHunter();hud();if(ON.me)rkPush();R.note('Nombre actualizado')}}]})}
+function avName(){const fr=nmFree();R.modal({tag:'SISTEMA',h:'Cambiar nombre',p:fr?'Este primer cambio es gratis. Los siguientes cuestan '+NM_C+' gemas.':'Cambiar de nombre cuesta '+NM_C+' gemas. Tienes '+fmt(G().gems||0)+'.',html:`<input id="avNm" maxlength="16" value="${esc0(S().name||'')}" style="width:100%;min-height:48px;background:#020812;border:1px solid var(--line);border-radius:4px;color:#fff;padding:0 12px;font-size:16px"><p class="small muted" style="margin:6px 0 0">Entre 3 y 16 caracteres: letras, números, espacios y - _ .</p>`,b:[{t:'Cancelar',cls:'ghost'},{t:fr?'Guardar':'Pagar '+NM_C,cls:'gold',f:async()=>{const g=G(),NM=window.RBNAME,e=document.getElementById('avNm').value,v=NM?NM.clean(e):e.trim().slice(0,16);if(NM?!NM.ok(v):v.length<3){R.note('Entre 3 y 16 caracteres, con al menos una letra. Solo letras, números, espacios y - _ .');return}
+ if(v===S().name){R.note('Ese ya es tu nombre');return}if(ON.ses){let ok;try{ok=await onRpc('nombre_ok',{p:v})}catch(_){R.note('Sin conexión. Prueba otra vez en un momento');return}if(ok===false){R.note('Ese nombre está reservado para el equipo del juego. Elige otro');return}if(v===S().name)return}if(!nmFree()){if((g.gems||0)<NM_C){R.note('Te faltan '+fmt(NM_C-(g.gems||0))+' gemas para cambiar de nombre');return}g.gems-=NM_C}S().name=v;R.save();R.render&&R.render();sheetHunter();hud();if(ON.me)rkPush();R.note('Nombre actualizado')}}]})}
 /* ---------- Online: cuenta de Google, partida en la nube y buzón (Supabase) ---------- */
 const ONU='https://hrwvksklxkgzjzmatklm.supabase.co',ONK='sb_publishable_LhD9tvgPQ65jcSwHYIC-aQ_nO5Xyi7y',ONG='583266008217-lijen8r229e6459n618lvs9b63df6m29.apps.googleusercontent.com';
 const onJ=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(_){return null}};
@@ -7478,27 +7471,33 @@ window.Game={
  if(g.v7msg){const em=g.v7msg;g.v7msg=0;setTimeout(()=>R.mq({tag:'SISTEMA',c:'gold',h:'Las Puertas cambiaron',html:'<p class="small" style="margin:0 0 8px">• Ahora subes de rango jugando: XP del cazador + <b>Prueba de Rango</b> al final de cada Puerta. Al vencerla renaces en el rango siguiente, en el piso 1.</p><p class="small" style="margin:0 0 8px">• El Portal trae <b>Guardianes enteros</b>; los repetidos se vuelven Éter. Tus Ecos ya se convirtieron en Éter'+(em>1?' (+'+fmt(em)+')':'')+'.</p><p class="small" style="margin:0">• Los pasos ahora son <b>Ámbar del Abismo</b>: se cultiva en el <b>Bosque</b> y sirve para evolucionar.</p>',snd:'open'}),800)}if(g.ecoMsg){const o=g.ecoMsg;g.ecoMsg=0;R.modal({tag:'SISTEMA',h:'Economía rebalanceada',p:'Los costos y recompensas de oro cambiaron. El oro acumulado con el sistema anterior ('+fmt(o)+') se reinició para que el juego quede parejo. Tus Guardianes, estrellas, gemas y pisos se mantienen.',snd:'open'})}R.save()},
  hide(){shown=false;R.save()}
 };
-/* ---------- Botón Atrás del teléfono ---------- */
-function backNav(){const b=document.body.classList;if(CX){cxBack();return true}if(b.contains('intro')||b.contains('story'))return true;
- const m=document.querySelector('#modal.on');if(m){const bs=[...m.querySelectorAll('[data-mb]')],k=bs.find(x=>x.classList.contains('ghost'))||(bs.length===1?bs[0]:null);if(k)k.click();return true}
- if($('#sheet').classList.contains('on')){closeSheet();return true}
- if(swPopOn()){swPopClose();return true}
- if(SB.on){sbClose();return true}
- if(KQC.on){kqClose();return true}
- if(MP.on){if($('#swpop.on'))swPopClose();else mpClose();return true}
- if(swqOpen){closeSwq();return true}
- if(swfOpen){closeSwf();return true}
- if(swmOpen){closeSwm();return true}
- if(cantOpen){closeCant();return true}
- if(twOpen){closeTorre();return true}
- if(lgOpen){closeLiga();return true}
- if(clOp()){closeClan();return true}
- if(ezOn()){closeEqs();return true}
- if(farmOpen){closeFarm();return true}  if(valOpen){closeVal();return true}  if(hqOpen){closeHQ();return true}
- return false}
-let bkT=0;
-try{const AP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(AP)AP.addListener('backButton',()=>{if(backNav())return;if(Date.now()-bkT<2200){R.save();try{AP.minimizeApp?AP.minimizeApp().catch(()=>AP.exitApp()):AP.exitApp()}catch(_){AP.exitApp()}}else{bkT=Date.now();R.note('Toca Atrás otra vez para salir')}})}catch(e){}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')backNav()});
+/* ---------- Botón Atrás: un solo control. Cierra siempre lo que está más arriba, de a un paso; solo en la pantalla principal pide el segundo toque ---------- */
+const bkQ=s=>document.querySelector(s),bkC=(el,...S)=>{for(const s of S){const b=el.querySelector(s);if(b&&!b.disabled){b.click();return}}};
+const BKL=[
+ ['#modal.on',e=>{const bs=[...e.querySelectorAll('[data-mb]')],k=bs.find(x=>x.classList.contains('ghost'))||(bs.length===1?bs[0]:null);if(k)k.click()}],
+ ['#gfc.on',()=>gfClose()],['#loreC',e=>bkC(e,'.btn','button')],['#cbi:not(.out)',e=>bkC(e,'.cbix')],['#rvl.on',e=>bkC(e,'button')],
+ ['#clfx.on',()=>{if(CX)cxBack()}],['#bxs.on',e=>{if(e.querySelector('.bxgu'))bxHelp();else bkC(e,'[data-bnp]','[data-bxx]')}],['#crfx.on',()=>crClose()],
+ ['#lgbt.on',e=>bkC(e,'[data-lbout]','[data-lbskip]')],
+ ['#swpop.on',e=>{lnF=null;const x=e.querySelector('[data-swpx]');x?x.click():swPopClose()}],
+ ['#sheet.on',e=>{const b=e.querySelector('[data-geqbk]');b?b.click():closeSheet()}],
+ ['#gax.on',e=>bkC(e,'[data-gax]')],['#hboss.on',()=>hbEnd()],['#hunt.on',()=>closeHunt()],['#coto.on',()=>closeCoto()],['#kqc.on',()=>kqClose()],['#mpa.on',()=>mpClose()],['#swf.on',()=>closeSwf()],['#swm.on',()=>closeSwm()],['#aqv.on',()=>aqClose()],['#sbv.on',()=>sbClose()],['#swq.on',()=>closeSwq()],
+ ['#cant.on',()=>closeCant()],['#farm.on',()=>closeFarm()],['#eqv.on',()=>closeEqs()],['#adv.on',()=>adBack()],['#clv.on',()=>closeClan()],['#twv.on',()=>closeTorre()],['#lgv.on',()=>closeLiga()],['#mgv.on',()=>mgClose()],['#val.on',()=>closeVal()],['#hq.on',()=>closeHQ()]];
+function backAct(){const b=document.body.classList;
+ if(bkQ('#onGt,#onRd,#adSus'))return false;
+ if(bkQ('#otaOv.on')||b.contains('bvw')||b.contains('intro')||b.contains('story'))return true;
+ const V=BKL.map(([s,f])=>[bkQ(s),f]).filter(x=>x[0]&&x[0].getClientRects().length);if(!V.length)return !!bkQ('#sumr');
+ const p=document.elementFromPoint(innerWidth/2,innerHeight*.45),t=p&&V.find(x=>x[0].contains(p))||V[0];
+ try{t[1](t[0])}catch(e){console.warn(e)}return true}
+let bkT=0,bkF=0;
+/* cerrar del todo: guarda aquí y en la nube, y recién entonces apaga el juego */
+async function bkExit(AP){if(bkF)return;bkF=1;R.note('Guardando y cerrando…');try{R.save()}catch(_){}
+ try{await Promise.race([(async()=>{if(ON.ses&&ON.me)await onUp()})(),new Promise(r=>setTimeout(r,2500))])}catch(_){}
+ try{R.save();ntSched()}catch(_){}
+ try{await AP.exitApp()}catch(_){try{AP.minimizeApp()}catch(_){}}setTimeout(()=>{bkF=0},3000)}
+function bkTap(AP){if(bkF)return;if(backAct()){bkT=0;return}const n=Date.now();if(n-bkT<2200)return bkExit(AP);bkT=n;R.note('Toca Atrás otra vez para cerrar el juego')}
+try{const AP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(AP&&AP.addListener)AP.addListener('backButton',()=>bkTap(AP))}catch(_){}
+if(DEV)window.BKT={tap:bkTap,act:backAct,o:{openVal,openFarm,openCant,openHQ,openTorre,openLiga,openClan,openEqs,openCoto,mpOpen,sbOpen,openHunt,sheetHunter,aqOpen,swPop:h=>swPop(h)}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')backAct()});
 document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden)R.save();else{last=0;hud()}});
 /* gancho para el simulador de balance (solo fuera del APK) */
 if(DEV)window.RBX={swStr,swPow,swTrip,swHeal,swWp,swRM,swSum,swHosCap,G,S,R,RK,RB,ROSTER,byId,rankIdx,FPZ,hpOf,isBoss,bossT,gDps,gPow,marca,upCost,evoCost,evoEter,MAXL,SLOTS_BY,portOdds,guardHit,ATK,awCost,safeMin,swFight,swNd,swHos,swHosCap,swHosC,swWp,LGN,LGK,swS,swOpenN,swMx,swBatch,swCost,swHeal,altRev,altRevCap,eqG,forgeCost,ascCost,eqCap,EQMAXL,lootOf,seedY,vMul,migCost,canRate,canN,eterB,goldB,swCost,swUpC};
