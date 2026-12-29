@@ -132,6 +132,8 @@ async function ordenes(D: any) {
   for (const o of await db('dc_ordenes')) {
     let err: string | null = null;
     try {
+      // revisión de la calculadora sin gastar nada: el resultado queda anotado en la orden
+      if (o.m === 'PRUEBA') { const a = await motor(o.r, {}), z = await motor(o.r, { t: 'ruina', lv: 1, tr: a.rec }); throw new Error(`prueba ok ${JSON.stringify(a.casa)} ${a.cmd.length} ${z.r ? z.r.gana + '/' + z.r.de : '-'} ${JSON.stringify(a.cal)}`); }
       const pon = (s: string) => s.replace(/\{\{([\w.]+)\}\}/g, (_, k) => { const v = busca(k); if (v == null) throw new Error('falta ' + k); return String(v); });
       let b = o.b ? pon(JSON.stringify(o.b)) : undefined; const im = b?.match(/\{\{img:([^}]+)\}\}/);
       if (b && im) { const q = await fetch(im[1]); if (!q.ok) throw new Error('imagen ' + q.status); const y = new Uint8Array(await q.arrayBuffer()); let s = ''; y.forEach((c) => s += String.fromCharCode(c)); b = b.replace(im[0], 'data:image/webp;base64,' + btoa(s)); }
