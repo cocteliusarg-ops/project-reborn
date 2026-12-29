@@ -1,3 +1,12 @@
+### Peleas de jefes más claras
+Un cartel dice qué ataque viene, qué tocar y cuánto tiempo te queda. Lo que tiene la mira dorada es lo que hay que tocar.
+
+### Rango D completo
+Diez Guardianes con dibujos nuevos en sus tres formas, y el Caballero de Hielo.
+
+### Valle y Pozo de Almas nuevos
+Ahora ves cómo se llena el Pozo y cuántas invocaciones gratis te esperan.
+
 ### Botón Atrás arreglado
 Cada toque cierra una sola pantalla. En la principal, dos toques cierran el juego del todo y guardan tu partida.
 
