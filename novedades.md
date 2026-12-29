@@ -1,3 +1,12 @@
+### Jefes con combate nuevo
+Esquiva sus ataques, golpea la herida y rompe la cúpula. Al llenar el Quiebre, el jefe recibe casi el doble de daño. También puedes usar AUTO.
+
+### Cada Guardián pelea a su manera
+Tajos, flechas, relámpagos, mordidas y magia. Con 5 estrellas tienen un remate.
+
+### Progreso más seguro
+Tropas, misiones, logros y gemas ahora los cuenta el servidor.
+
 ### Avanzas con el juego cerrado
 Tu equipo sigue despejando pisos hasta el próximo Jefe y ahí te espera. El Jefe lo peleas tú.
 
