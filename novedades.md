@@ -1,11 +1,11 @@
-### Avanzas con el juego cerrado
-Tu equipo sigue despejando pisos hasta el próximo Jefe y ahí te espera. El Jefe lo peleas tú.
+### Ataques nuevos en todo el juego
+Cada Guardián pega con su propio efecto en la Torre, la Liga, las guerras y las Tierras de Caza. Los arqueros disparan sin moverse.
 
-### Refuerzos y mudanza
-Manda tropas a defender la base de un compañero de clan, y toca un lugar vacío del mapa para mudar la tuya. La primera vez es gratis con clan.
+### Incursiones más claras
+Ves el poder de cada Guardián, qué problema resuelve y cuánto sube tu probabilidad de éxito.
 
-### Acechadores
-Tropas que solo espían. Cuantos más mandes, mejor el informe. La Academia tiene dos ciencias nuevas.
+### Lucy organiza tu noche
+Te propone a quién mandar antes de dormir y por la mañana te ayuda a traerlos de vuelta.
 
-### Ruinas públicas
-Pocas, con gran botín y a la vista de todos: al tocarlas ves quién va y a qué hora vuelve.
+### Jefes de Rango D
+Del piso 120 al 380 tienen más vida, hasta un 50 % más entre el 160 y el 220.
