@@ -1,8 +1,11 @@
-### Puertas de clan de 3, 5 y 10
-Se anuncian en el chat: toca Voy y elige tus equipos. Los Guardianes ocupados atacan solos cuando vuelven.
+### Avanzas con el juego cerrado
+Tu equipo sigue despejando pisos hasta el próximo Jefe y ahí te espera. El Jefe lo peleas tú.
 
-### Más poder para el líder
-Invita Cazadores, escribe en el tablón, reparte permisos entre los oficiales y mira quién está inactivo.
+### Refuerzos y mudanza
+Manda tropas a defender la base de un compañero de clan, y toca un lugar vacío del mapa para mudar la tuya. La primera vez es gratis con clan.
 
-### Mejores premios en clan
-Las Puertas, la guerra y el Coloso del clan pagan mucho más, y ahora también dan Ámbar.
+### Acechadores
+Tropas que solo espían. Cuantos más mandes, mejor el informe. La Academia tiene dos ciencias nuevas.
+
+### Ruinas públicas
+Pocas, con gran botín y a la vista de todos: al tocarlas ves quién va y a qué hora vuelve.
