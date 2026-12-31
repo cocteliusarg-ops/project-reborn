@@ -1,14 +1,14 @@
-### El equipo ahora se nota
-Botas, armaduras y equipo de caza rinden mucho más. Viste a toda la party para sacar más oro, Éter o materiales.
+### Tu primera guerra
+Al abrir la Legión, Lucy te presta un ejército y te acompaña en dos batallas. Vas a ganar, vas a perder y vas a entender por qué.
 
-### Mientras no estabas
-Todo lo que pasó, en un solo cuadro. Cobras cada cosa y vuelves a él; ningún letrero le salta encima.
+### El ojo de Lucy
+Antes de atacar te dice qué tan probable es ganar y qué tropa conviene llevar.
 
-### Liga nueva y práctica de roles
-Pantalla completa, rivales con su equipo a la vista y combates con Lucy para aprender Tanque, Curador y Daño.
+### Un evento cada día
+Éter, oro, marcha rápida, Bosque y caza. Desde el nivel 5 y con ventana nueva: qué hay hoy y cómo aprovecharlo.
 
-### Incursiones cortas en Rango E
-Hay de 30 minutos y de 1 hora, y la primera armadura ya no pide Corazones del Jefe.
+### Forja con todo a la vista
+Tu oro, tus materiales y tus corazones, arriba. El equipo muestra su rango y qué pieza falta para el set.
 
-### Bosque +30 %
-La Cantera se despide: quien picaba cobra su Ámbar y vuelve a casa.
+### Renovar Puertas con Óbolos
+Dos veces al día con Óbolos y hasta cinco con gemas. Ya no cuesta oro.

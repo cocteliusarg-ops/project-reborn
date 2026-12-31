@@ -37,7 +37,7 @@ const vSim=()=>{$('#nue').hidden=true;SIM.pinta($('#cu'),{rpc,nota,pide})};
 const pon0=h=>{$('#cu').innerHTML=h};
 /* ---------- resumen ---------- */
 async function resumen(){const j=await Promise.allSettled([rpc('admin_inicio'),rpc('admin_historial',{p_pag:0}),rpc('web_vivo')]);if(j[0].value)INI=j[0].value;if(j[1].value)HIS=j[1].value.lista;if(j[2].value)VIV=j[2].value;if(vista==='resumen')pinta()}
-const COL=['Morgath','Ignar','Skadur','Vorhak','Osgrim'],EVD=['Coloso del Velo','Marea de Éter','Noche Fantasma','Jefe Errante','Cosecha de Ámbar','Forja del Velo','Coloso del Velo'];
+const COL=['Morgath','Ignar','Skadur','Vorhak','Osgrim'],EVD=['Coloso del Velo','Marea de Éter','Fiebre del Oro','Marcha Rápida','Bosque Despierto','Día de Caza o Jefe Errante','Coloso del Velo'];
 function vRes(){const n=k=>L.filter(o=>eg(o)===k).length,pr=L.filter(o=>eg(o)==='programada').sort((a,b)=>Date.parse(a.f)-Date.parse(b.f)),bo=L.filter(o=>eg(o)==='borrador').sort((a,b)=>Date.parse(b.editado)-Date.parse(a.editado)),av=L.find(o=>o.tipo==='aviso'&&eg(o)==='web'),J=INI,c=VIV&&VIV.coloso,R=J&&J.rangos||{},mx=Math.max(1,...Object.values(R).map(Number));
  const fila=o=>`<li><button type="button" data-o="${o.id}">${mini(o)}<span><b>${esc(o.d.t)}</b><small>${eg(o)==='programada'?'Sale el '+fh(o.f):'Editado '+hace0(o.editado)}</small></span></button></li>`;
  pon0(`<section class="kp" aria-label="Jugadores">${[['Jugando ahora',J&&J.ahora,'últimos 10 minutos'],['Hoy',J&&J.hoy,'entraron en 24 horas'],['Esta semana',J&&J.semana,'entraron en 7 días'],['Nuevos',J&&J.nuevos7,'en 7 días'],['En total',J&&J.jugadores,'cuentas del juego']].map(([a,b,d])=>`<div><small>${a}</small><b>${J?nf(b):'–'}</b><i>${d}</i></div>`).join('')}</section>
