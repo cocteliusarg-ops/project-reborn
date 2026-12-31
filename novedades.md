@@ -1,11 +1,14 @@
-### Ataques nuevos en todo el juego
-Cada Guardián pega con su propio efecto en la Torre, la Liga, las guerras y las Tierras de Caza. Los arqueros disparan sin moverse.
+### El equipo ahora se nota
+Botas, armaduras y equipo de caza rinden mucho más. Viste a toda la party para sacar más oro, Éter o materiales.
 
-### Incursiones más claras
-Ves el poder de cada Guardián, qué problema resuelve y cuánto sube tu probabilidad de éxito.
+### Mientras no estabas
+Todo lo que pasó, en un solo cuadro. Cobras cada cosa y vuelves a él; ningún letrero le salta encima.
 
-### Lucy organiza tu noche
-Te propone a quién mandar antes de dormir y por la mañana te ayuda a traerlos de vuelta.
+### Liga nueva y práctica de roles
+Pantalla completa, rivales con su equipo a la vista y combates con Lucy para aprender Tanque, Curador y Daño.
 
-### Jefes de Rango D
-Del piso 120 al 380 tienen más vida, hasta un 50 % más entre el 160 y el 220.
+### Incursiones cortas en Rango E
+Hay de 30 minutos y de 1 hora, y la primera armadura ya no pide Corazones del Jefe.
+
+### Bosque +30 %
+La Cantera se despide: quien picaba cobra su Ámbar y vuelve a casa.
