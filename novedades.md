@@ -1,14 +1,17 @@
-### Tu primera guerra
-Al abrir la Legión, Lucy te presta un ejército y te acompaña en dos batallas. Vas a ganar, vas a perder y vas a entender por qué.
+### Rango B, dibujado de nuevo
+Los 10 Guardianes de Rango B estrenan arte en sus tres formas: base, 3 y 5 estrellas.
 
-### El ojo de Lucy
-Antes de atacar te dice qué tan probable es ganar y qué tropa conviene llevar.
+### Empieza el Rango A
+Dragón Abisal y Fénix Dorado también estrenan sus tres formas.
 
-### Un evento cada día
-Éter, oro, marcha rápida, Bosque y caza. Desde el nivel 5 y con ventana nueva: qué hay hoy y cómo aprovecharlo.
+### Sus ataques también
+El Hechicero lanza runas verdes, el Paladín golpea con luz dorada y el Segador corta en azul.
 
-### Forja con todo a la vista
-Tu oro, tus materiales y tus corazones, arriba. El equipo muestra su rango y qué pieza falta para el set.
+### Eventos con icono propio
+Fiebre del Oro, Marcha Rápida y Día de Caza ya se reconocen de un vistazo.
 
-### Renovar Puertas con Óbolos
-Dos veces al día con Óbolos y hasta cinco con gemas. Ya no cuesta oro.
+### El nuevo Mercado de Sombras
+Tres ofertas que cambian cada lunes, suministros de cada día y La Vitrina, con su primera pieza: el Marco del Velo. El Pergamino de forja deja de venderse.
+
+### ¿Te perdiste la 253?
+Lucy te enseña a pelear con tu Legión y hay un evento distinto cada día, desde el nivel 5.
